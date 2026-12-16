@@ -4,7 +4,8 @@ Aggiorna quotes.json con l'ultimo NAV dei fondi del portafoglio.
 
 Fonti (pagine pubbliche del singolo fondo, una richiesta al giorno ciascuna):
   - FondiOnline.it  -> testo "Prezzo/Nav al GG/MM/AAAA: 93,46 EUR"
-  - finanzen.net    -> campi "Kurs" e "Kursdatum"
+  - quefondos.com   -> testo "Valor liquidativo: 100,1889 EUR ... Fecha: 11/12/2026"
+  - finanzen.net    -> campi "Kurs" e "Kursdatum" (blocca i server GitHub con 403: solo riserva)
 
 Solo libreria standard. Uso:
   python update_quotes.py            # aggiorna quotes.json
@@ -44,6 +45,10 @@ INSTRUMENTS = [
         "isin": "LU0587553974",
         "name": "Schroder ISF Global Convertible Bond B EUR Hedged Dis",
         "sources": [
+            {
+                "type": "quefondos",
+                "url": "https://www.quefondos.com/es/fondos/ficha/index.html?isin=LU0587553974",
+            },
             {
                 "type": "finanzen",
                 "url": "https://www.finanzen.net/fonds/"
@@ -110,7 +115,17 @@ def parse_finanzen(text):
     return None
 
 
-PARSERS = {"fondionline": parse_fondionline, "finanzen": parse_finanzen}
+def parse_quefondos(text):
+    m = re.search(
+        r"Valor\s+liquidativo\s*:?\s*([\d.]+,\d{2,6})\s*EUR.{0,200}?Fecha\s*:?\s*(\d{2})/(\d{2})/(\d{4})",
+        text, re.I | re.S,
+    )
+    if not m:
+        return None
+    return {"date": iso_from_it(m.group(2), m.group(3), m.group(4)), "price": round(to_number(m.group(1)), 4)}
+
+
+PARSERS = {"fondionline": parse_fondionline, "finanzen": parse_finanzen, "quefondos": parse_quefondos}
 
 
 # --------------------------------------------------------------------------- logica
@@ -135,13 +150,18 @@ def validate(parsed, previous, today):
         raise ValueError(f"data nel futuro: {date}")
     if previous:
         if date < previous["date"]:
-            raise ValueError(f"data {date} piu' vecchia dell'ultima registrata {previous['date']}")
+            raise OlderThanKnown(f"data {date} piu' vecchia dell'ultima registrata {previous['date']}")
         if abs(price / previous["price"] - 1) > MAX_JUMP:
             raise ValueError(f"variazione anomala {previous['price']} -> {price}: controllare a mano")
 
 
+class OlderThanKnown(ValueError):
+    """La fonte e' raggiungibile ma ha un dato meno recente di quello gia' registrato."""
+
+
 def update_instrument(inst, old_entry, today):
     errors = []
+    only_older = False
     previous = None
     if old_entry and old_entry.get("price") and old_entry.get("date"):
         previous = {"price": old_entry["price"], "date": old_entry["date"]}
@@ -162,8 +182,18 @@ def update_instrument(inst, old_entry, today):
                 "fetchedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "history": history,
             }, None
+        except OlderThanKnown as exc:
+            only_older = True
+            errors.append(f"{src['type']}: {exc}")
         except Exception as exc:  # noqa: BLE001 - vogliamo registrare qualsiasi errore di fonte
             errors.append(f"{src['type']}: {exc}")
+    if only_older and old_entry:
+        # nessuna fonte ha un dato piu' nuovo (es. fonte in ritardo di un giorno): non e' un errore
+        entry = dict(old_entry)
+        entry["status"] = "ok"
+        entry["note"] = " | ".join(errors)
+        entry["fetchedAt"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        return entry, None
     entry = dict(old_entry or {"name": inst["name"], "history": []})
     entry["status"] = "error"
     entry["error"] = " | ".join(errors)
@@ -209,6 +239,9 @@ def selftest():
     assert parse_finanzen(to_text(fi_table)) == {"date": "2026-12-14", "price": 100.61}
     assert parse_finanzen(to_text(fi_head)) == {"date": "2026-12-14", "price": 100.61}
     assert parse_finanzen("niente di utile") is None
+    qf = "<p>Valor liquidativo: 100,188900 EUR</p><p>Patrimonio (miles de euros): 9.388,10</p><p>Fecha: 11/12/2026</p>"
+    assert parse_quefondos(to_text(qf)) == {"date": "2026-12-11", "price": 100.1889}
+    assert parse_quefondos("niente di utile") is None
 
     assert to_number("1.234,56") == 1234.56 and to_number("93,46") == 93.46 and to_number("100.61") == 100.61
 
