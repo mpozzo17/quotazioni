@@ -1,19 +1,23 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-16T08:14:26+00:00",
+  "generatedAt": "2026-12-16T18:11:23+00:00",
   "instruments": {
     "IE0003XHPXV5": {
       "name": "JPMorgan Target Obbligazionario 2031 A EUR Dis",
-      "price": 93.46,
-      "date": "2026-12-11",
+      "price": 93.49,
+      "date": "2026-12-14",
       "source": "fondionline",
       "sourceUrl": "https://www.fondionline.it/elenco-fondi/obbligazionari-a-scadenza/jp-morgan-target-obblgznr-2031-a-eur-dis-IE0003XHPXV5.html",
       "status": "ok",
-      "fetchedAt": "2026-12-16T08:14:25+00:00",
+      "fetchedAt": "2026-12-16T18:11:22+00:00",
       "history": [
         {
           "date": "2026-12-11",
           "price": 93.46
+        },
+        {
+          "date": "2026-12-14",
+          "price": 93.49
         }
       ]
     },
@@ -24,7 +28,7 @@
       "source": "finanzen",
       "sourceUrl": "https://www.finanzen.net/fonds/schroder-international-selection-fund-global-convertible-bond-b-q-lu0587553974",
       "status": "ok",
-      "fetchedAt": "2026-12-16T08:14:26+00:00",
+      "fetchedAt": "2026-12-16T18:11:23+00:00",
       "history": [
         {
           "date": "2026-12-14",
