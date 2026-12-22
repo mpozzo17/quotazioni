@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T18:13:47+00:00",
+  "generatedAt": "2026-12-22T07:49:00+00:00",
   "instruments": {
     "IE0003XHPXV5": {
       "name": "JPMorgan Target Obbligazionario 2031 A EUR Dis",
@@ -9,7 +9,7 @@
       "source": "fondionline",
       "sourceUrl": "https://www.fondionline.it/elenco-fondi/obbligazionari-a-scadenza/jp-morgan-target-obblgznr-2031-a-eur-dis-IE0003XHPXV5.html",
       "status": "ok",
-      "fetchedAt": "2026-12-21T18:13:46+00:00",
+      "fetchedAt": "2026-12-22T07:48:59+00:00",
       "history": [
         {
           "date": "2026-12-11",
@@ -35,12 +35,12 @@
     },
     "LU0587553974": {
       "name": "Schroder ISF Global Convertible Bond B EUR Hedged Dis",
-      "price": 100.4187,
-      "date": "2026-12-17",
+      "price": 101.2554,
+      "date": "2026-12-18",
       "source": "quefondos",
       "sourceUrl": "https://www.quefondos.com/es/fondos/ficha/index.html?isin=LU0587553974",
       "status": "ok",
-      "fetchedAt": "2026-12-21T18:13:47+00:00",
+      "fetchedAt": "2026-12-22T07:49:00+00:00",
       "history": [
         {
           "date": "2026-12-14",
@@ -57,6 +57,10 @@
         {
           "date": "2026-12-17",
           "price": 100.4187
+        },
+        {
+          "date": "2026-12-18",
+          "price": 101.2554
         }
       ]
     }
