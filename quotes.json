@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T07:53:13+00:00",
+  "generatedAt": "2027-01-01T18:09:32+00:00",
   "instruments": {
     "IE0003XHPXV5": {
       "name": "JPMorgan Target Obbligazionario 2031 A EUR Dis",
-      "price": 92.75,
-      "date": "2026-12-24",
+      "price": 92.83,
+      "date": "2026-12-30",
       "source": "fondionline",
       "sourceUrl": "https://www.fondionline.it/elenco-fondi/obbligazionari-a-scadenza/jp-morgan-target-obblgznr-2031-a-eur-dis-IE0003XHPXV5.html",
       "status": "ok",
-      "fetchedAt": "2027-01-01T07:53:11+00:00",
+      "fetchedAt": "2027-01-01T18:09:30+00:00",
       "history": [
         {
           "date": "2026-12-11",
@@ -46,6 +46,10 @@
         {
           "date": "2026-12-24",
           "price": 92.75
+        },
+        {
+          "date": "2026-12-30",
+          "price": 92.83
         }
       ]
     },
@@ -56,7 +60,7 @@
       "source": "quefondos",
       "sourceUrl": "https://www.quefondos.com/es/fondos/ficha/index.html?isin=LU0587553974",
       "status": "ok",
-      "fetchedAt": "2027-01-01T07:53:13+00:00",
+      "fetchedAt": "2027-01-01T18:09:32+00:00",
       "history": [
         {
           "date": "2026-12-14",
